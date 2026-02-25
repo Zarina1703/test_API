@@ -8,7 +8,7 @@ class Endpoint:
     headers = {"Content-Type": "application/json"}
 
     @allure.step('Check that 400 error received')
-    def check_bad_request(self):
+    def check_that_status_code_is_400(self):
         assert self.response.status_code == 400
 
     @allure.step('Check that response is 200')
