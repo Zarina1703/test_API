@@ -1,11 +1,14 @@
 import allure
+token_file = '.token_storage'
+with open(token_file, 'r') as f:
+    token = f.read().strip()
 
 
 class Endpoint:
     url = 'http://memesapi.course.qa-practice.com/'
     response = None
     json = None
-    headers = {"Content-Type": "application/json"}
+    headers = {"Content-Type": "application/json", "Authorization": f"{token}"}
 
     @allure.step('Check that 400 error received')
     def check_that_status_code_is_400(self):
@@ -19,6 +22,14 @@ class Endpoint:
     def check_that_status_code_is_404(self):
         assert self.response.status_code == 404
 
+    @allure.step('Check that 401 error received')
+    def check_that_status_code_is_401(self):
+        assert self.response.status_code == 401
+
     @allure.step('Check that response time less 1000ms')
     def check_response_time_less_1000ms(self):
         assert self.response.elapsed.total_seconds() < 1
+
+    @allure.step('Check that content type is json')
+    def check_content_type_is_json(self):
+        assert 'application/json' in self.response.headers.get('Content-Type')

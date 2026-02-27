@@ -3,6 +3,7 @@ import pytest
 from tests.data.authorize_payload import POSITIVE_DATA
 from endpoints.get_token import GetToken
 from endpoints.check_token_is_alive import CheckToken
+from endpoints.get_memes import GetMemes
 import os
 
 token_file = '.token_storage'
@@ -35,3 +36,8 @@ def base_token():
     with open(token_file, 'w') as f:
         f.write(new_token)
     return new_token
+
+
+@pytest.fixture()
+def get_list_of_memes_endpoint():
+    return GetMemes()
