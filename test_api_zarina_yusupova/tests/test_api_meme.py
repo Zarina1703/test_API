@@ -41,7 +41,7 @@ def test_receive_list_of_memes_with_valid_headers(get_list_of_memes_endpoint):
     get_list_of_memes_endpoint.get_all_memes()
     get_list_of_memes_endpoint.check_that_status_code_is_200()
     get_list_of_memes_endpoint.check_content_type_is_json()
-    get_list_of_memes_endpoint.check_required_fields_in_response()
+    get_list_of_memes_endpoint.check_required_fields_in_response_and_their_types()
     get_list_of_memes_endpoint.check_response_time_less_1000ms()
 
 

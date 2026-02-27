@@ -33,7 +33,8 @@ class Endpoint:
     @allure.step('Check that content type is json')
     def check_content_type_is_json(self):
         assert 'application/json' in self.response.headers.get('Content-Type')
-    def check_required_fields_in_response(self):
+
+    def check_required_fields_in_response_and_their_types(self):
         if len(self.response.json()) > 0:
             assert "data" in self.response.json()
             required_fields = ["id", "text", "url", "info", "tags"]
