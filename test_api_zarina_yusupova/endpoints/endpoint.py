@@ -1,4 +1,5 @@
 import allure
+
 token_file = '.token_storage'
 with open(token_file, 'r') as f:
     token = f.read().strip()
@@ -34,7 +35,8 @@ class Endpoint:
     def check_content_type_is_json(self):
         assert 'application/json' in self.response.headers.get('Content-Type')
 
-    def check_required_fields_in_response_and_their_types(self):
+    @allure.step('Check_required_fields_in_response_and_their_types_when_get_list_of_memes')
+    def check_required_fields_in_response_and_their_types_when_get_list_of_memes(self):
         if len(self.response.json()) > 0:
             assert "data" in self.response.json()
             required_fields = ["id", "text", "url", "info", "tags"]
@@ -46,4 +48,18 @@ class Endpoint:
                 assert isinstance(item["tags"], list)
                 assert isinstance(item["url"], str)
                 assert isinstance(item["info"], dict)
-                assert isinstance(item["info"], int)
+                assert isinstance(item["id"], int)
+
+    @allure.step('Check_required_fields_and_their_types_in_response_when_get_one_meme')
+    def check_required_fields_and_their_types_in_response_when_get_one_meme(self):
+        if len(self.response.json()) > 0:
+            required_fields = ["id", "info", "text", "tags", "url", "updated_by"]
+            data = self.response.json()
+            for field in required_fields:
+                assert field in data
+            assert isinstance(data["text"], str)
+            assert isinstance(data["tags"], list)
+            assert isinstance(data["url"], str)
+            assert isinstance(data["info"], dict)
+            assert isinstance(data["updated_by"], str)
+            assert isinstance(data["id"], int)

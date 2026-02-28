@@ -1,9 +1,13 @@
 import pytest
 
 from tests.data.authorize_payload import POSITIVE_DATA
+from tests.data.create_meme_payload import POSITIVE_DATA_FOR_POST_MEME
 from endpoints.get_token import GetToken
 from endpoints.check_token_is_alive import CheckToken
 from endpoints.get_memes import GetMemes
+from endpoints.get_meme_by_id import GetOneMeme
+from endpoints.delete_meme_by_id import DeleteMeme
+from endpoints.create_meme import CreateMeme
 import os
 
 token_file = '.token_storage'
@@ -41,3 +45,27 @@ def base_token():
 @pytest.fixture()
 def get_list_of_memes_endpoint():
     return GetMemes()
+
+
+@pytest.fixture()
+def get_one_meme_endpoint():
+    return GetOneMeme()
+
+
+@pytest.fixture()
+def create_meme_endpoint():
+    return CreateMeme()
+
+
+@pytest.fixture()
+def delete_one_meme_endpoint():
+    return DeleteMeme()
+
+
+@pytest.fixture()
+def meme_id_for_tests(create_meme_endpoint, delete_one_meme_endpoint):
+    payload = POSITIVE_DATA_FOR_POST_MEME[0]
+    create_meme_endpoint.create_new_meme(payload)
+    yield create_meme_endpoint.meme_id
+    delete_one_meme_endpoint.delete_one_meme(create_meme_endpoint.meme_id)
+

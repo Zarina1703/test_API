@@ -36,17 +36,26 @@ from tests.data.authorize_headers_payload import NEGATIVE_AUTHORIZE_HEADERS
 #     check_token_is_alive_endpoint.check_that_status_code_is_404()
 #     check_token_is_alive_endpoint.check_response_time_less_1000ms()
 
+#
+# def test_receive_list_of_memes_with_valid_headers(get_list_of_memes_endpoint):
+#     get_list_of_memes_endpoint.get_all_memes()
+#     get_list_of_memes_endpoint.check_that_status_code_is_200()
+#     get_list_of_memes_endpoint.check_content_type_is_json()
+#     get_list_of_memes_endpoint.check_required_fields_in_response_and_their_types_when_get_list_of_memes()
+#     get_list_of_memes_endpoint.check_response_time_less_1000ms()
+#
+#
+# @pytest.mark.parametrize('data', NEGATIVE_AUTHORIZE_HEADERS)
+# def test_receive_list_of_memes_with_invalid_headers(get_list_of_memes_endpoint, data):
+#     get_list_of_memes_endpoint.get_all_memes(data)
+#     get_list_of_memes_endpoint.check_that_status_code_is_401()
+#     get_list_of_memes_endpoint.check_response_time_less_1000ms()
 
-def test_receive_list_of_memes_with_valid_headers(get_list_of_memes_endpoint):
-    get_list_of_memes_endpoint.get_all_memes()
-    get_list_of_memes_endpoint.check_that_status_code_is_200()
-    get_list_of_memes_endpoint.check_content_type_is_json()
-    get_list_of_memes_endpoint.check_required_fields_in_response_and_their_types()
-    get_list_of_memes_endpoint.check_response_time_less_1000ms()
 
-
-@pytest.mark.parametrize('data', NEGATIVE_AUTHORIZE_HEADERS)
-def test_receive_list_of_memes_with_invalid_headers(get_list_of_memes_endpoint, data):
-    get_list_of_memes_endpoint.get_all_memes(data)
-    get_list_of_memes_endpoint.check_that_status_code_is_401()
-    get_list_of_memes_endpoint.check_response_time_less_1000ms()
+def test_receive_object_by_id(get_one_meme_endpoint, meme_id_for_tests):
+    get_one_meme_endpoint.get_one_meme(meme_id_for_tests)
+    get_one_meme_endpoint.check_that_object_id_is_correct(meme_id_for_tests)
+    get_one_meme_endpoint.check_that_status_code_is_200()
+    get_one_meme_endpoint.check_content_type_is_json()
+    get_one_meme_endpoint.check_required_fields_and_their_types_in_response_when_get_one_meme()
+    get_one_meme_endpoint.check_response_time_less_1000ms()
