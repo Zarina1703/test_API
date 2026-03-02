@@ -66,6 +66,6 @@ def delete_one_meme_endpoint():
 def meme_id_for_tests(create_meme_endpoint, delete_one_meme_endpoint):
     payload = POSITIVE_DATA_FOR_POST_MEME[0]
     create_meme_endpoint.create_new_meme(payload)
-    yield create_meme_endpoint.meme_id
-    delete_one_meme_endpoint.delete_one_meme(create_meme_endpoint.meme_id)
+    yield create_meme_endpoint.response.json()['id']
+    delete_one_meme_endpoint.delete_one_meme(create_meme_endpoint.response.json()['id'])
 

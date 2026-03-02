@@ -50,8 +50,8 @@ class Endpoint:
                 assert isinstance(item["info"], dict)
                 assert isinstance(item["id"], int)
 
-    @allure.step('Check_required_fields_and_their_types_in_response_when_get_one_meme')
-    def check_required_fields_and_their_types_in_response_when_get_one_meme(self):
+    @allure.step('Check_required_fields_and_their_types_in_response_when_get/post_one_meme')
+    def check_required_fields_and_their_types_in_response_when_get_or_post_one_meme(self):
         if len(self.response.json()) > 0:
             required_fields = ["id", "info", "text", "tags", "url", "updated_by"]
             data = self.response.json()
@@ -63,3 +63,10 @@ class Endpoint:
             assert isinstance(data["info"], dict)
             assert isinstance(data["updated_by"], str)
             assert isinstance(data["id"], int)
+
+    @allure.step('Check that values of fields are correct')
+    def check_that_values_of_fields_are_correct(self, data):
+        assert self.response.json()['text'] == data['text']
+        assert self.response.json()['url'] == data['url']
+        assert self.response.json()['info'] == data['info']
+        assert self.response.json()['tags'] == data['tags']
