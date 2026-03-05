@@ -1,4 +1,4 @@
-NEGATIVE_DATA = [
+NEGATIVE_DATA_FOR_AUTHORIZE = [
     {'name': 55},
     {'name': True},
     {'name': 3.14},
@@ -13,7 +13,7 @@ NEGATIVE_DATA = [
     {'name': '<script>alert(1)</script>'},
     {'': ''}
 ]
-POSITIVE_DATA = [
+POSITIVE_DATA_FOR_AUTHORIZE = [
     {'name': 'Zarina'},
     {'name': 'Zarina'},
     {'name': 'a'},

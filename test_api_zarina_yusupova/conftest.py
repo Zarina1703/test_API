@@ -2,7 +2,7 @@ import pytest
 import copy
 import os
 
-from tests.data.authorize_payload import POSITIVE_DATA
+from tests.data.authorize_payload import POSITIVE_DATA_FOR_AUTHORIZE
 from tests.data.create_meme_payload import POSITIVE_DATA_FOR_POST_MEME
 from endpoints.get_token import GetToken
 from endpoints.check_token_is_alive import CheckToken
@@ -37,7 +37,7 @@ def base_token():
         check_token.check_token_is_alive(cached_token)
         if check_token.response.status_code == 200:
             return cached_token
-    auth.receiving_new_token(POSITIVE_DATA[0])
+    auth.receiving_new_token(POSITIVE_DATA_FOR_AUTHORIZE[0])
     new_token = auth.token
     with open(token_file, 'w') as f:
         f.write(new_token)

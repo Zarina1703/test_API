@@ -1,5 +1,5 @@
 import pytest
-from tests.data.authorize_payload import NEGATIVE_DATA, POSITIVE_DATA
+from tests.data.authorize_payload import NEGATIVE_DATA_FOR_AUTHORIZE, POSITIVE_DATA_FOR_AUTHORIZE
 from tests.data.check_token_payload import NEGATIVE_TOKENS
 from tests.data.authorize_headers_payload import NEGATIVE_AUTHORIZE_HEADERS
 from tests.data.create_meme_payload import POSITIVE_DATA_FOR_POST_MEME, NEGATIVE_DATA_FOR_POST_MEME
@@ -7,21 +7,21 @@ from tests.data.update_meme_payload import (POSITIVE_DATA_FOR_PUT_MEME, NEGATIVE
 from tests.data.common_negative_meme_id import NEGATIVE_MEME_ID
 
 
-@pytest.mark.parametrize('data', POSITIVE_DATA)
+@pytest.mark.parametrize('data', POSITIVE_DATA_FOR_AUTHORIZE)
 def test_getting_new_token_with_positive_data(receive_new_token_endpoint, data):
     receive_new_token_endpoint.receiving_new_token(data)
     receive_new_token_endpoint.check_that_status_code_is_200()
     receive_new_token_endpoint.check_response_time_less_1000ms()
 
 
-@pytest.mark.parametrize('data', NEGATIVE_DATA)
+@pytest.mark.parametrize('data', NEGATIVE_DATA_FOR_AUTHORIZE)
 def test_getting_new_token_with_negative_data(receive_new_token_endpoint, data):
     receive_new_token_endpoint.receiving_new_token(data)
     receive_new_token_endpoint.check_that_status_code_is_400()
     receive_new_token_endpoint.check_response_time_less_1000ms()
 
 
-@pytest.mark.parametrize('data', POSITIVE_DATA)
+@pytest.mark.parametrize('data', POSITIVE_DATA_FOR_AUTHORIZE)
 def test_getting_new_token_with_negative_headers(receive_new_token_endpoint, data):
     receive_new_token_endpoint.receiving_new_token(data, headers={"Content-Type": "text/plain"})
     receive_new_token_endpoint.check_that_status_code_is_400()
@@ -55,7 +55,7 @@ def test_receive_list_of_memes_with_invalid_headers(get_list_of_memes_endpoint, 
     get_list_of_memes_endpoint.check_response_time_less_1000ms()
 
 
-def test_receive_meme_by_valid_id(get_one_meme_endpoint, meme_id_for_tests):
+def test_receive_meme_by_valid_meme_id(get_one_meme_endpoint, meme_id_for_tests):
     get_one_meme_endpoint.get_one_meme(meme_id_for_tests)
     get_one_meme_endpoint.check_that_object_id_is_correct(meme_id_for_tests)
     get_one_meme_endpoint.check_that_status_code_is_200()
@@ -65,7 +65,7 @@ def test_receive_meme_by_valid_id(get_one_meme_endpoint, meme_id_for_tests):
 
 
 @pytest.mark.parametrize('data', NEGATIVE_MEME_ID)
-def test_receive_meme_by_invalid_id(get_one_meme_endpoint, data):
+def test_receive_meme_by_invalid_meme_id(get_one_meme_endpoint, data):
     get_one_meme_endpoint.get_one_meme(data)
     get_one_meme_endpoint.check_that_status_code_is_404()
     get_one_meme_endpoint.check_response_time_less_1000ms()
@@ -86,7 +86,6 @@ def test_post_meme_with_positive_data(create_meme_endpoint, data):
     create_meme_endpoint.check_required_fields_and_their_types_in_response_when_get_or_post_one_meme()
     create_meme_endpoint.check_that_values_of_fields_are_correct(data)
     create_meme_endpoint.check_response_time_less_1000ms()
-    print(create_meme_endpoint.response.json())
 
 
 @pytest.mark.parametrize('data', NEGATIVE_DATA_FOR_POST_MEME)
