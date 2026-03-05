@@ -12,4 +12,3 @@ class CreateMeme(Endpoint):
         headers = headers if headers is not None else self.headers
         self.response = requests.post(f'{self.url}/meme', json=payload, headers=headers)
         return self.response
-

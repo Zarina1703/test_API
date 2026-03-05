@@ -23,6 +23,10 @@ class Endpoint:
     def check_that_status_code_is_404(self):
         assert self.response.status_code == 404
 
+    @allure.step('Check that 403 error received')
+    def check_that_status_code_is_403(self):
+        assert self.response.status_code == 403
+
     @allure.step('Check that 401 error received')
     def check_that_status_code_is_401(self):
         assert self.response.status_code == 401

@@ -1,4 +1,6 @@
 import pytest
+import copy
+import os
 
 from tests.data.authorize_payload import POSITIVE_DATA
 from tests.data.create_meme_payload import POSITIVE_DATA_FOR_POST_MEME
@@ -8,7 +10,7 @@ from endpoints.get_memes import GetMemes
 from endpoints.get_meme_by_id import GetOneMeme
 from endpoints.delete_meme_by_id import DeleteMeme
 from endpoints.create_meme import CreateMeme
-import os
+from endpoints.update_meme import UpdateMeme
 
 token_file = '.token_storage'
 
@@ -69,3 +71,18 @@ def meme_id_for_tests(create_meme_endpoint, delete_one_meme_endpoint):
     yield create_meme_endpoint.response.json()['id']
     delete_one_meme_endpoint.delete_one_meme(create_meme_endpoint.response.json()['id'])
 
+
+@pytest.fixture()
+def update_meme_endpoint():
+    return UpdateMeme()
+
+
+@pytest.fixture()
+def prepared_payload_for_put_meme(meme_id_for_tests):
+    def _prepare(data):
+        payload = copy.deepcopy(data)
+        if 'id' in payload and payload['id'] is None:
+            payload['id'] = meme_id_for_tests
+        return payload
+
+    return _prepare

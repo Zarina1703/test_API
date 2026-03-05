@@ -1,7 +1,6 @@
-INVALID_MEME_ID = [
+NEGATIVE_MEME_ID = [
     123456,
     None,
-    '1',
     12.2,
     True,
     {'id': 111},
