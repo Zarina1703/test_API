@@ -1,3 +1,9 @@
-venv/
+venv
 .idea
-__pycashe__
+.DS_Store
+.pytest_cache
+.venv
+__pycache__
+credentials.py
+.env
+.token_storage
