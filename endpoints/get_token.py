@@ -15,3 +15,8 @@ class GetToken(Endpoint):
             self.json = self.response.json()
             self.token = self.json['token']
         return self.response
+
+    @allure.step("Check that token presence in response")
+    def check_that_token_presence_in_response(self):
+        assert "token" in self.json
+        assert self.token is not None

@@ -45,6 +45,13 @@ def base_token():
 
 
 @pytest.fixture()
+def second_token():
+    auth = GetToken()
+    auth.receiving_new_token(POSITIVE_DATA_FOR_AUTHORIZE[2])
+    return auth.token
+
+
+@pytest.fixture()
 def get_list_of_memes_endpoint():
     return GetMemes()
 
@@ -70,6 +77,15 @@ def meme_id_for_tests(create_meme_endpoint, delete_one_meme_endpoint):
     create_meme_endpoint.create_new_meme(payload)
     yield create_meme_endpoint.response.json()['id']
     delete_one_meme_endpoint.delete_one_meme(create_meme_endpoint.response.json()['id'])
+
+
+@pytest.fixture()
+def meme_id_created_second_user(second_token, create_meme_endpoint, delete_one_meme_endpoint):
+    payload = POSITIVE_DATA_FOR_POST_MEME[0]
+    headers = {'Authorization': second_token}
+    create_meme_endpoint.create_new_meme(payload, headers=headers)
+    yield create_meme_endpoint.response.json()['id']
+    delete_one_meme_endpoint.delete_one_meme(create_meme_endpoint.response.json()['id'], headers=headers)
 
 
 @pytest.fixture()
