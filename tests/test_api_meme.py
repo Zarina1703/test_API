@@ -11,6 +11,7 @@ from tests.data.common_negative_meme_id import NEGATIVE_MEME_ID
 def test_getting_new_token_with_positive_data(receive_new_token_endpoint, data):
     receive_new_token_endpoint.receiving_new_token(data)
     receive_new_token_endpoint.check_that_status_code_is_200()
+    receive_new_token_endpoint.check_that_token_presence_in_response()
     receive_new_token_endpoint.check_response_time_less_1000ms()
 
 
@@ -49,7 +50,7 @@ def test_receive_list_of_memes_with_valid_headers(get_list_of_memes_endpoint):
 
 
 @pytest.mark.parametrize('data', NEGATIVE_AUTHORIZE_HEADERS)
-def test_receive_list_of_memes_with_invalid_headers(get_list_of_memes_endpoint, data):
+def test_receive_list_of_memes_by_unauthorized_user(get_list_of_memes_endpoint, data):
     get_list_of_memes_endpoint.get_all_memes(data)
     get_list_of_memes_endpoint.check_that_status_code_is_401()
     get_list_of_memes_endpoint.check_response_time_less_1000ms()
@@ -72,7 +73,7 @@ def test_receive_meme_by_invalid_meme_id(get_one_meme_endpoint, data):
 
 
 @pytest.mark.parametrize('data', NEGATIVE_AUTHORIZE_HEADERS)
-def test_receive_meme_by_id_with_invalid_headers(get_one_meme_endpoint, meme_id_for_tests, data):
+def test_receive_meme_by_id_by_unauthorized_user(get_one_meme_endpoint, meme_id_for_tests, data):
     get_one_meme_endpoint.get_one_meme(meme_id_for_tests, headers=data)
     get_one_meme_endpoint.check_that_status_code_is_401()
     get_one_meme_endpoint.check_response_time_less_1000ms()
@@ -96,7 +97,7 @@ def test_post_meme_with_negative_data(create_meme_endpoint, data):
 
 
 @pytest.mark.parametrize('data', NEGATIVE_AUTHORIZE_HEADERS)
-def test_post_meme_with_invalid_headers(create_meme_endpoint, data):
+def test_post_meme_by_unauthorized_user(create_meme_endpoint, data):
     create_meme_endpoint.create_new_meme(payload=POSITIVE_DATA_FOR_POST_MEME[0], headers=data)
     create_meme_endpoint.check_that_status_code_is_401()
 
@@ -128,24 +129,26 @@ def test_put_meme_by_invalid_id(update_meme_endpoint, data):
     update_meme_endpoint.check_response_time_less_1000ms()
 
 
-def test_put_meme_created_by_another_user(update_meme_endpoint):
+def test_put_meme_created_by_another_user(update_meme_endpoint, meme_id_created_second_user):
     payload = POSITIVE_DATA_FOR_PUT_MEME[0]
-    update_meme_endpoint.make_changes_in_meme(3, payload)
+    update_meme_endpoint.make_changes_in_meme(meme_id_created_second_user, payload)
     update_meme_endpoint.check_that_status_code_is_403()
     update_meme_endpoint.check_response_time_less_1000ms()
 
 
 @pytest.mark.parametrize('data', POSITIVE_DATA_FOR_PUT_MEME)
-def test_put_meme_with_negative_headers(update_meme_endpoint, data, meme_id_for_tests, prepared_payload_for_put_meme):
+def test_put_meme_by_unauthorized_user(update_meme_endpoint, data, meme_id_for_tests, prepared_payload_for_put_meme):
     payload = prepared_payload_for_put_meme(data)
     update_meme_endpoint.make_changes_in_meme(meme_id_for_tests, payload, headers={'Authorization': '111'})
     update_meme_endpoint.check_that_status_code_is_401()
     update_meme_endpoint.check_response_time_less_1000ms()
 
 
-def test_delete_meme_with_valid_id(delete_one_meme_endpoint, meme_id_for_tests):
+def test_delete_meme_with_valid_id(delete_one_meme_endpoint, meme_id_for_tests, get_one_meme_endpoint):
     delete_one_meme_endpoint.delete_one_meme(meme_id_for_tests)
     delete_one_meme_endpoint.check_that_status_code_is_200()
+    get_one_meme_endpoint.get_one_meme(meme_id_for_tests)
+    get_one_meme_endpoint.check_that_status_code_is_404()
     delete_one_meme_endpoint.check_response_time_less_1000ms()
 
 
@@ -162,14 +165,14 @@ def test_delete_meme_with_invalid_id(delete_one_meme_endpoint, data):
     delete_one_meme_endpoint.check_response_time_less_1000ms()
 
 
-def test_delete_meme_created_by_another_user(delete_one_meme_endpoint):
-    delete_one_meme_endpoint.delete_one_meme(3)
+def test_delete_meme_created_by_another_user(delete_one_meme_endpoint, meme_id_created_second_user):
+    delete_one_meme_endpoint.delete_one_meme(meme_id_created_second_user)
     delete_one_meme_endpoint.check_that_status_code_is_403()
     delete_one_meme_endpoint.check_response_time_less_1000ms()
 
 
 @pytest.mark.parametrize('data', NEGATIVE_AUTHORIZE_HEADERS)
-def test_delete_meme_with_negative_headers(delete_one_meme_endpoint, meme_id_for_tests, data):
+def test_delete_meme_by_unauthorized_user(delete_one_meme_endpoint, meme_id_for_tests, data):
     delete_one_meme_endpoint.delete_one_meme(meme_id_for_tests, headers=data)
     delete_one_meme_endpoint.check_that_status_code_is_401()
     delete_one_meme_endpoint.check_response_time_less_1000ms()
